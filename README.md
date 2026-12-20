@@ -1,8 +1,8 @@
-# MS MARCO Retrieval — BM25, Dense Retrieval & RRF
+# Lexical, dense and hybrid retrieval on MS MARCO
 
-Notebooks and starter-kit code from an Information Retrieval course, covering classical lexical search (BM25), dense retrieval with sentence embeddings, rank fusion (RRF), and a final retrieval challenge on MS MARCO.
+BM25 ranks documents by lexical evidence. Sentence embeddings provide a second ranking based on semantic similarity. Reciprocal rank fusion combines their positions without requiring the two scoring scales to agree. The notebooks let you inspect each step against relevance judgments.
 
-## Highlights
+## What’s inside
 
 - **Lexical search from scratch**: tokenisation, inverted index, BM25 / BM25+ / BM25L variants (notebook 2).
 - **Dense retrieval**: sentence-transformers embeddings, FAISS / brute-force nearest-neighbour search, and comparison against TF-IDF baselines (notebooks 3–4).
@@ -45,7 +45,6 @@ The source material contained two near-identical trees: `ir_challenge/` (the stu
 
 ## Notes
 
-- These are **coursework / lab exercises** and a **class challenge** completed during the Information Retrieval course.
 - Notebooks were renamed from `2026-IR-notebook-N-...-todo.ipynb` to `notebookN_topic.ipynb`; content is unchanged.
 - No hard-coded API keys or secrets were found during cleanup.
 - Excluded from the repo:
