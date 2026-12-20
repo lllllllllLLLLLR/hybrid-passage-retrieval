@@ -1,0 +1,7 @@
+[
+  {"case":"missed second hit","ranked":["a","x"],"relevant":["a","b"],"k":2,"expected":0.6131471927654584},
+  {"case":"duplicate hit","ranked":["a","a"],"relevant":["a","b"],"k":2,"expected":0.6131471927654584},
+  {"case":"perfect prefix","ranked":["b","a"],"relevant":["a","b","c"],"k":2,"expected":1},
+  {"case":"empty judgments","ranked":["a"],"relevant":[],"k":1,"expected":0},
+  {"case":"late hit","ranked":["x","a"],"relevant":["a"],"k":2,"expected":0.6309297535714575}
+]

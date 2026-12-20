@@ -2,6 +2,14 @@
 
 BM25 ranks documents by lexical evidence. Sentence embeddings provide a second ranking based on semantic similarity. Reciprocal rank fusion combines their positions without requiring the two scoring scales to agree. The notebooks let you inspect each step against relevance judgments.
 
+## Validate ranking metrics without the corpus
+
+Run `python -m unittest -v test_ranking` with NumPy installed. The test extracts the metric functions from five notebooks and applies the same five [synthetic cases](ranking_cases.json) to each. No model or private collection is needed.
+
+For a query with two relevant documents, finding just one at rank one earns **0.6131 nDCG@2**. The ideal ranking includes both positives. An earlier implementation normalized against retrieved hits alone and awarded 1.0 in this case. Repeated document IDs now consume a rank but earn credit only once.
+
+**Reproduction boundary** · Historical notebook outputs predate this change. Rerun the evaluation before citing scores. Full runs need the matching MS MARCO subset and relevance judgments. Never substitute the synthetic cases for benchmark data.
+
 ## What’s inside
 
 - **Lexical search from scratch**: tokenisation, inverted index, BM25 / BM25+ / BM25L variants (notebook 2).
