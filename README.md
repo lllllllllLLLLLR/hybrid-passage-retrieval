@@ -2,6 +2,12 @@
 
 BM25 ranks documents by lexical evidence. Sentence embeddings provide a second ranking based on semantic similarity. Reciprocal rank fusion combines their positions without requiring the two scoring scales to agree. The notebooks let you inspect each step against relevance judgments.
 
+## Test retrieval without downloading models
+
+Run `python -m unittest test_pipeline test_ranking` with NumPy, pandas and rank_bm25. The tests exercise binary relevance, short collections, overlap boundaries, semantic splits and passage selection. A deterministic encoder and a stub generator isolate the ranking and prompt logic.
+
+[Notebook 5](notebooks/notebook5_eval_prep.ipynb) also supports external experiments. Set `BEIR_ROOT` to a directory containing extracted scifact, nfcorpus and arguana folders. Relevance above zero counts as positive. MRR and MAP use the retrieved top ten. The optional switches `RUN_MTEB=1`, `RUN_RAG=1` and `RUN_PREFIX=1` enable separate experiments. The earlier MS MARCO baseline cells require their own datasets and models.
+
 ## Data locations and memory
 
 Launch notebooks 3–5 in `notebooks/`. Set `MSMARCO_DIR` to the directory containing the three authorized TSV files. Use `IR_BATCH_SIZE=16` to reduce encoder working memory. The helper allocates one normalized float32 matrix per collection. A full embedding matrix and the search index still need RAM. Interrupted encoding restarts from the beginning.
