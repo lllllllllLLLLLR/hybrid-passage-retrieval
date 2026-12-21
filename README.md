@@ -1,6 +1,18 @@
-# Lexical, dense and hybrid retrieval on MS MARCO
+# Lexical and Dense Passage Retrieval
 
 BM25 ranks documents by lexical evidence. Sentence embeddings provide a second ranking based on semantic similarity. Reciprocal rank fusion combines their positions without requiring the two scoring scales to agree. The notebooks let you inspect each step against relevance judgments.
+
+[Check the ranking tests](test_ranking.py) · [Project index](https://github.com/lllllllllLLLLLR/lllllllllLLLLLR#projects-by-research-area) · Mar – Apr 2026 source files · GitHub, Oct 2026
+
+![The BM25 parameters control term frequency saturation and document length normalization.](docs/figures/bm25.png)
+
+_The BM25 parameters control term frequency saturation and document length normalization._ [Notebook · cell 18](notebooks/notebook2_bm25_prep.ipynb)
+
+## What to check
+
+An ideal ranking built only from retrieved positives inflates nDCG. With two relevant documents and just one hit at rank one, the correct binary nDCG@2 is about 0.613.
+
+Run `python -m unittest test_pipeline test_ranking` for offline checks. The encoder and generator use test doubles in these tests.
 
 ## Test retrieval without downloading models
 
@@ -42,7 +54,7 @@ jupyter lab
 
 ```
 information-retrieval/
-├── notebooks/                     # weekly course notebooks (prep + in-class)
+├── notebooks/                     # retrieval notebooks (prep + in-class)
 │   ├── notebook2_bm25_prep.ipynb        # tokenisation, inverted index, BM25
 │   ├── notebook3_prep.ipynb             # embeddings & nearest-neighbour prep
 │   ├── notebook3_inclass.ipynb          # in-class dense retrieval exercise
