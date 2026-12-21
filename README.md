@@ -2,6 +2,12 @@
 
 BM25 ranks documents by lexical evidence. Sentence embeddings provide a second ranking based on semantic similarity. Reciprocal rank fusion combines their positions without requiring the two scoring scales to agree. The notebooks let you inspect each step against relevance judgments.
 
+## Data locations and memory
+
+Launch notebooks 3–5 in `notebooks/`. Set `MSMARCO_DIR` to the directory containing the three authorized TSV files. Use `IR_BATCH_SIZE=16` to reduce encoder working memory. The helper allocates one normalized float32 matrix per collection. A full embedding matrix and the search index still need RAM. Interrupted encoding restarts from the beginning.
+
+The separate article challenge uses `IR_CHALLENGE_DIR` for two Parquet files and qrels. Use PyArrow 18.1.0 in a clean kernel. The loader was checked on 100 queries and 20,000 documents. No corpus is redistributed. A synthetic ranking check exercises the plots and win counts independently of model downloads.
+
 ## Validate ranking metrics without the corpus
 
 Run `python -m unittest -v test_ranking` with NumPy installed. The test extracts the metric functions from five notebooks and applies the same five [synthetic cases](ranking_cases.json) to each. No model or private collection is needed.
